@@ -1,0 +1,67 @@
+{
+  "schema": "ascon-hash256-sfs-collisions-v1",
+  "standard": "NIST SP 800-232 (Ascon-Hash256, 5-round permutation p^5 with NIST last-5 round constants)",
+  "model": "One common chosen 320-bit chaining state per pair immediately before first message absorption (strict SFS: input capacity difference = 0 across all 256 bits)",
+  "state_words": "x0,x1,x2,x3,x4 as 64-bit hexadecimal integers (x0 = 64-bit rate, x1..x4 = 256-bit capacity)",
+  "message_and_digest_encoding": "hexadecimal byte strings in transmission order (little-endian 64-bit words); word integers also listed explicitly",
+  "padding": "NIST SP 800-232 Section 5.1 / Algorithm 5: append 0x01 then zero bytes to an 8-byte boundary (empty final block 0x0000000000000001 for 16-byte messages)",
+  "pairs": [
+    {
+      "id": "P1",
+      "rounds": 5,
+      "rc_mode": "nist_last",
+      "round_constants": [
+        "87",
+        "78",
+        "69",
+        "5a",
+        "4b"
+      ],
+      "rotation": 61,
+      "iv_words": [
+        "258abac3019fd7e0",
+        "1fe8928ba0e60190",
+        "2a11c03ef0c098b1",
+        "64ae34dc3e52cffd",
+        "1c5d44f8cef8ed6e"
+      ],
+      "message_words": [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "message_prime_words": [
+        "0102100800003280",
+        "481b45a4308006c9"
+      ],
+      "message": "00000000000000000000000000000000",
+      "message_prime": "8032000008100201c9068030a4451b48",
+      "digest_words": [
+        "9aff25e278535bc5",
+        "33b0bde9599dfc5c",
+        "fdf3354f5c076b8e",
+        "444c2fd7cdd85c4b"
+      ],
+      "digest": "c55b5378e225ff9a5cfc9d59e9bdb0338e6b075c4f35f3fd4b5cd8cdd72f4c44",
+      "merged_state_after_m1": [
+        "7a19ebeb0279c5e1",
+        "b4ecbb06805fd159",
+        "45a31ef2ed08762f",
+        "3eed5ce61a11a0ff",
+        "43dbf8821beeb2b3"
+      ],
+      "round_active_sboxes": [8, 34, 60, 5, 9],
+      "round_ddt_weights": [16, 106, 193, 10, 18],
+      "realized_trail_weight": 343,
+      "outer_prob_weight": 44,
+      "linear_system": {
+        "rows": 307,
+        "rank": 306,
+        "nullspace_dim_single_flat": 14,
+        "r1_w2_cols": 7
+      },
+      "platform": "8x NVIDIA Tesla V100 GPUs (Slurm job 17203507, solved by gpu2 on ibc13b02n01)",
+      "capture_seconds": 3564.0,
+      "evaluated_pairs_total": 1355056090784
+    }
+  ]
+}
